@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Pair on Button Click</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 12px;
+      background: #f9f9f9;
+      margin: 8px 0;
+      border-radius: 6px;
+      border-left: 4px solid #4CAF50;
+    }
+    .input-value {
+      color: #1976D2;
+      font-weight: bold;
+    }
+    .select-value {
+      color: #D32F2F;
+      font-weight: bold;
+    }
+    h2 {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Type in the input field</h2>
+  <input type="text" id="textInput" placeholder="Type something..." />
+
+  <h2>Select an option</h2>
+  <select id="mySelect">
+    <option value="">-- Choose an option --</option>
+    <option value="Red">Red</option>
+    <option value="Blue">Blue</option>
+    <option value="Green">Green</option>
+    <option value="Yellow">Yellow</option>
+  </select>
+
+  <button id="addPairBtn">Add Pair</button>
+
+  <h2>Results</h2>
+  <ul id="resultsList"></ul>
+
+  <script>
+    const input = document.getElementById('textInput');
+    const select = document.getElementById('mySelect');
+    const button = document.getElementById('addPairBtn');
+    const resultsList = document.getElementById('resultsList');
+
+    // Trigger on button click
+    button.addEventListener('click', () => {
+      const inputValue = input.value.trim();
+      const selectValue = select.value;
+
+      // Prevent adding if input is empty
+      if (!inputValue) {
+        alert("Please type something in the input field!");
+        input.focus();
+        return;
+      }
+
+      // Create list item with both values
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div>From Input: <span class="input-value">${inputValue}</span></div>
+        <div>From Select: <span class="select-value">${selectValue || "Not selected"}</span></div>
+      `;
+
+      resultsList.prepend(li); // or use .append() for chronological order
+
+      // Clear input and keep focus
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>
